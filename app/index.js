@@ -2,16 +2,9 @@ const express = require("express");
 const morgan = require("morgan");
 const cookieParser = require("cookie-parser");
 const routes = require("./routes");
-const cors = require("cors");
 const { setAuthCookies, removeAuthCookies } = require("../lib/auth");
 
 const app = express();
-app.use(
-  cors({
-    origin: "http://localhost:3000",
-    credentials: true,
-  }),
-);
 app.use(morgan("dev"));
 app.use(cookieParser());
 app.use(express.json());

@@ -38,6 +38,8 @@ router.post("/token/refresh", authenticateWithRefreshToken, (req, res) => {
 });
 
 router.get("/google", async (req, res) => {
+  console.log("google");
+
   const authUrl = google.generateAuthUrl();
   return res.status(302).redirect(authUrl);
 });
@@ -50,7 +52,8 @@ router.get("/google/callback", async (req, res) => {
   try {
     const tokens = await google.getTokens(code);
     userInfo = await google.getUserInfoFromIdToken(tokens.id_token);
-  } catch {
+  } catch (error) {
+    console.error("Google auth error:", error);
     return res.status(401).send();
   }
 
